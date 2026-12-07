@@ -68,8 +68,8 @@ export async function getPackageReviews(
     .range(from, from + limit - 1);
 
   const refIds = (rows ?? []).map((r) => (r as { reference_id: string }).reference_id);
-  let nameMap: Record<string, string> = {};
-  let emailMap: Record<string, string> = {};
+  const nameMap: Record<string, string> = {};
+  const emailMap: Record<string, string> = {};
   if (refIds.length > 0) {
     const { data: bookingRows } = await supabase
       .from("bookings")
@@ -150,8 +150,8 @@ export async function getVehicleReviews(
     .range(from, from + limit - 1);
 
   const refIds = (rows ?? []).map((r) => (r as { reference_id: string }).reference_id);
-  let nameMap: Record<string, string> = {};
-  let emailMap: Record<string, string> = {};
+  const nameMap: Record<string, string> = {};
+  const emailMap: Record<string, string> = {};
   if (refIds.length > 0) {
     const { data: rentalRows } = await supabase
       .from("vehicle_rentals")
@@ -352,6 +352,20 @@ export type TestimonialItem = {
 export async function getRecentTestimonials(
   limit: number = 6
 ): Promise<TestimonialItem[]> {
+  // Like getPackages/getVehicles: never fail the page (or the build's prerender of "/")
+  // because Supabase is not configured or not reachable; show no testimonials instead.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return [];
+  }
+  try {
+    return await loadRecentTestimonials(limit);
+  } catch (err) {
+    console.error("[getRecentTestimonials]", err);
+    return [];
+  }
+}
+
+async function loadRecentTestimonials(limit: number): Promise<TestimonialItem[]> {
   const supabase = getSupabaseAdmin();
 
   const { data: rows } = await supabase
@@ -377,8 +391,8 @@ export async function getRecentTestimonials(
   const bookingRefs = list.filter((r) => r.type === "booking").map((r) => r.reference_id);
   const rentalRefs = list.filter((r) => r.type === "rental").map((r) => r.reference_id);
 
-  let bookingMap: Record<string, { name: string; location: string }> = {};
-  let rentalMap: Record<string, { name: string; location: string }> = {};
+  const bookingMap: Record<string, { name: string; location: string }> = {};
+  const rentalMap: Record<string, { name: string; location: string }> = {};
 
   if (bookingRefs.length > 0) {
     const { data: bookings } = await supabase
