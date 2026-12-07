@@ -43,6 +43,7 @@ In the Vercel project: **Settings** → **Environment Variables**. Add these for
 | `SITE_URL` | Your production site URL | e.g. `https://your-app.vercel.app` or `https://drimooria.com` |
 | `NEXT_PUBLIC_SITE_URL` | Same as SITE_URL | Used for SEO metadata and JSON-LD |
 | `CRON_SECRET` | Secret string for cron auth | Used by `/api/cron/send-review-emails` |
+| `SUPABASE_STORAGE_LIMIT_MB` | Storage space in your Supabase plan, in MB | Optional, default `1024` (Free plan: 1 GB; Pro: `102400`). The admin warns at 80% and refuses uploads that would go over it |
 
 **Important:**
 

@@ -1,5 +1,7 @@
 import "server-only";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
+import { MAX_PHOTO_BYTES, PHOTO_TYPES, formatBytes } from "./format";
+import { getStorageUsage, recordUpload } from "./storage";
 import type { AdminDay, AdminPackage, AdminPackageSummary, LibraryPhoto } from "./types";
 
 export const BUCKET = "package-images";
@@ -113,8 +115,6 @@ export async function listPlacePhotos(place: string): Promise<LibraryPhoto[]> {
     .map((e) => ({ name: e.name, url: publicPhotoUrl(`${PLACES_PREFIX}/${place}/${e.name}`), size: Number(e.metadata?.size ?? 0) }));
 }
 
-const PHOTO_TYPES: Record<string, string> = { "image/webp": ".webp", "image/jpeg": ".jpg", "image/png": ".png" };
-export const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 
 /**
  * Uploads a photo to Places/<place>/ under a new, unique name (e.g. "sigiriya-rock-mf3k2a.webp"),
@@ -124,6 +124,7 @@ export async function uploadPhoto(place: string, file: File): Promise<LibraryPho
   const ext = PHOTO_TYPES[file.type];
   if (!ext) throw new Error("Use a .webp, .jpg or .png photo.");
   if (file.size > MAX_PHOTO_BYTES) throw new Error("The photo is larger than 4 MB. Make it smaller first (aim for under 500 KB).");
+  await assertStorageSpace(file.size);
   const base =
     file.name
       .replace(/\.[^.]+$/, "")
@@ -137,7 +138,28 @@ export async function uploadPhoto(place: string, file: File): Promise<LibraryPho
     .storage.from(BUCKET)
     .upload(path, Buffer.from(await file.arrayBuffer()), { contentType: file.type, cacheControl: "31536000", upsert: false });
   if (error) throw new Error(error.message);
+  recordUpload(file.size);
   return { name, url: publicPhotoUrl(path), size: file.size };
+}
+
+/** Refuses an upload that would go over the storage limit. */
+async function assertStorageSpace(bytes: number): Promise<void> {
+  let usage;
+  try {
+    usage = await getStorageUsage({ fresh: true });
+  } catch (err) {
+    // If the usage can't be read, don't block the upload: Supabase still enforces its own quota.
+    console.error("Could not check storage space before upload:", err);
+    return;
+  }
+  const left = Math.max(0, usage.limit - usage.used);
+  if (bytes > left) {
+    throw new Error(
+      left === 0
+        ? "Photo storage is full. Delete photos you no longer use in Supabase, or upgrade the Supabase plan, then try again."
+        : `Not enough storage space: this photo is ${formatBytes(bytes)} but only ${formatBytes(left)} is left. Use a smaller photo, delete unused photos in Supabase, or upgrade the plan.`,
+    );
+  }
 }
 
 /* ---------------- Saving ---------------- */

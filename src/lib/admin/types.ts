@@ -46,3 +46,6 @@ export type AdminPackageSummary = {
 export type LibraryPhoto = { name: string; url: string; size: number };
 
 export type SaveResult = { ok: true } | { ok: false, error: string };
+
+/** Supabase Storage space, in bytes. */
+export type StorageUsage = { used: number; limit: number; files: number };
