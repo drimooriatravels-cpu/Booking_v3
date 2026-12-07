@@ -1,0 +1,466 @@
+@import "tailwindcss";
+@import "react-datepicker/dist/react-datepicker.css";
+@import "rc-slider/assets/index.css";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0F172A;
+  
+  /* Corporate Blue Design System */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-dark: #0F172A;
+  --color-muted: #5B6B80; /* darkened from #64748B to pass WCAG AA (4.5:1) on light greys */
+  --color-accent: #2DD4BF;
+  --color-border: #E5E7EB;
+
+  /* ===========================================
+   * CORNER RADIUS SYSTEM
+   * ===========================================
+   * Primary radius: 12px (soft, modern, friendly)
+   * Use --radius as the default for most UI elements.
+   * 
+   * Scale:
+   * - none: Sharp corners (0px)
+   * - sm: Subtle rounding (6px)
+   * - DEFAULT/base: Primary radius (12px) ← Use this by default
+   * - md: Medium rounding (16px)
+   * - lg: Large rounding (20px)
+   * - xl: Extra large (28px)
+   * - 2xl: Very large (36px)
+   * - full: Circular/pill shape (9999px)
+   * =========================================== */
+  --radius: 12px;
+  --radius-none: 0px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-full: 9999px;
+
+  /* Button design – matches navbar gradient (blue → teal). Control radius and colors here. */
+  --button-radius: 24px;
+  --button-bg: #2563EB;
+  --button-bg-hover: #1D4ED8;
+  /* Gradient theme (navbar hover: from #2563EB to #2DD4BF) */
+  --button-gradient: linear-gradient(135deg, #2563EB 0%, #2DD4BF 100%);
+  --button-gradient-hover: linear-gradient(135deg, #1D4ED8 0%, #14B8A6 100%);
+  /* Secondary/outline buttons – theme border and hover */
+  --button-outline-border: #2563EB;
+  --button-outline-hover-bg: rgba(37, 99, 235, 0.08);
+  --button-outline-hover-border: #2DD4BF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Semantic Color System */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-dark: var(--color-dark);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-border: var(--color-border);
+
+  /* Border Radius System - Tailwind tokens
+   * Usage: rounded-base, rounded-sm, rounded-md, etc.
+   * The primary radius (12px) is mapped to "base" for clarity */
+  --radius-none: 0px;
+  --radius-sm: 6px;
+  --radius-base: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-full: 9999px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Primary button – gradient matches navbar (blue → teal), radius from --button-radius */
+.btn-primary {
+  background: var(--button-gradient);
+  border-radius: var(--button-radius);
+  border: none;
+}
+.btn-primary:hover {
+  background: var(--button-gradient-hover);
+}
+/* Gradient for all primary buttons (navbar theme: blue → teal) */
+.bg-button-gradient {
+  background: var(--button-gradient);
+  transition: background 0.2s ease;
+}
+.bg-button-gradient:hover {
+  background: var(--button-gradient-hover);
+}
+.bg-button-gradient:disabled {
+  background: #E5E7EB;
+  cursor: not-allowed;
+}
+
+/* Secondary/outline buttons – theme border and hover (navbar blue/teal) */
+.btn-outline-theme {
+  border: 1px solid var(--button-outline-border);
+  color: var(--button-outline-border);
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-outline-theme:hover {
+  background: var(--button-outline-hover-bg);
+  border-color: var(--button-outline-hover-border);
+  color: #1D4ED8;
+}
+.btn-ghost-theme:hover {
+  background: var(--button-outline-hover-bg);
+  color: #2563EB;
+}
+
+/* Custom field padding - Mobile optimized */
+.nc-hero-field-padding {
+  padding: 0.875rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .nc-hero-field-padding {
+    padding: 0.875rem 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nc-hero-field-padding {
+    padding: 1rem 1.5rem;
+  }
+}
+
+.nc-hero-field-padding--small {
+  padding: 0.75rem 1rem;
+}
+
+/* Focused field styles - using radius system */
+.nc-hero-field-focused {
+  background-color: white;
+  border-radius: var(--radius-2xl);
+}
+
+.nc-hero-field-focused--2 {
+  background-color: white;
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+@media (min-width: 1280px) {
+  .nc-hero-field-focused {
+    border-radius: var(--radius-full);
+  }
+  .nc-hero-field-focused--2 {
+    border-radius: var(--radius-full);
+  }
+}
+
+/* Flex utilities */
+.nc-flex-1 {
+  flex: 1 1 0%;
+}
+
+.nc-flex-1\.5 {
+  flex: 1.5 1 0%;
+}
+
+.nc-flex-2 {
+  flex: 2 1 0%;
+}
+
+/* Hidden scrollbar */
+.hiddenScrollbar::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.hiddenScrollbar,
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scrollbar without top/bottom arrow buttons (e.g. dropdown lists) */
+.scrollbar-no-arrows {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.scrollbar-no-arrows::-webkit-scrollbar {
+  width: 8px;
+}
+.scrollbar-no-arrows::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-no-arrows::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 4px;
+}
+.scrollbar-no-arrows::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+/* Remove arrow buttons - zero size so they don't show */
+.scrollbar-no-arrows::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.scrollbar-no-arrows::-webkit-scrollbar-button:vertical:start,
+.scrollbar-no-arrows::-webkit-scrollbar-button:vertical:end {
+  display: none;
+  height: 0;
+}
+
+/* Z-index max */
+.z-max {
+  z-index: 9999;
+}
+
+/* Custom animation for mobile form */
+@keyframes myblur {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Mobile modal animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+/* Safe area for mobile devices with notches */
+.safe-area-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* React DatePicker custom styles */
+.react-datepicker {
+  font-family: inherit !important;
+  border: none !important;
+  background-color: transparent !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.react-datepicker__month-container {
+  background-color: transparent !important;
+  width: auto !important;
+  min-width: 280px !important;
+}
+
+.react-datepicker__month {
+  margin: 0.5rem 0.25rem 0.5rem 0.75rem !important;
+}
+
+/* Two month layout - ensure proper spacing (horizontal) */
+.react-datepicker__month-container + .react-datepicker__month-container {
+  margin-left: 0.75rem !important;
+}
+
+/* Reduce right padding on last month container */
+.react-datepicker__month-container:last-child .react-datepicker__month {
+  margin-right: 0.25rem !important;
+}
+
+/* Remove any extra padding from react-datepicker wrapper */
+.react-datepicker__input-container {
+  padding-right: 0 !important;
+}
+
+/* Container for multiple months */
+.react-datepicker__month-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Mobile: Single month, vertical layout, centered */
+@media (max-width: 767px) {
+  .react-datepicker {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  
+  .react-datepicker__month-container {
+    min-width: 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  
+  .react-datepicker__month {
+    margin: 0.25rem 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  
+  .react-datepicker__week {
+    display: flex !important;
+    justify-content: center !important;
+  }
+  
+  .react-datepicker__day-names {
+    display: flex !important;
+    justify-content: center !important;
+  }
+  
+  .react-datepicker__header {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  
+  .react-datepicker__day-name,
+  .react-datepicker__day {
+    width: 2.5rem !important;
+    line-height: 2.5rem !important;
+    margin: 0.1rem !important;
+  }
+  
+  .react-datepicker__current-month {
+    font-size: 1rem !important;
+  }
+}
+
+/* Desktop/Tablet: Two months, horizontal layout */
+@media (min-width: 768px) {
+  .react-datepicker {
+    flex-direction: row !important;
+  }
+  
+  .react-datepicker__month-container + .react-datepicker__month-container {
+    margin-left: 1rem !important;
+    padding-left: 1rem !important;
+    border-left: 1px solid #E5E7EB !important;
+  }
+}
+
+.react-datepicker__header {
+  background-color: transparent !important;
+  border-bottom: none !important;
+  padding-top: 0 !important;
+}
+
+.react-datepicker__current-month {
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+}
+
+.react-datepicker__day-names {
+  margin-top: 1rem !important;
+}
+
+.react-datepicker__day-name {
+  color: #6b7280 !important;
+  font-weight: 500 !important;
+  width: 2.5rem !important;
+  line-height: 2.5rem !important;
+}
+
+.react-datepicker__day {
+  width: 2.5rem !important;
+  line-height: 2.5rem !important;
+  border-radius: 9999px !important;
+  margin: 0.1rem !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: #f1f5f9 !important;
+  border-radius: var(--radius) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-selecting-range,
+.react-datepicker__day--in-range {
+  background-color: var(--button-bg) !important;
+  color: white !important;
+}
+
+.react-datepicker__day--keyboard-selected {
+  background-color: #dbeafe !important;
+}
+
+.react-datepicker__day--range-start,
+.react-datepicker__day--range-end {
+  background-color: var(--button-bg) !important;
+  color: white !important;
+}
+
+.react-datepicker__day--disabled {
+  color: #cbd5e1 !important;
+}
+
+/* Hide ALL default react-datepicker navigation arrows */
+.react-datepicker__navigation {
+  display: none !important;
+}
+
+/* Show only our custom navigation arrows (with custom-nav-arrow class) */
+.custom-nav-arrow {
+  display: flex !important;
+}
+
+/* Additional specificity to hide default arrows */
+.react-datepicker__month-container > .react-datepicker__navigation {
+  display: none !important;
+}
+
+.react-datepicker__header > .react-datepicker__navigation:not(.custom-nav-arrow) {
+  display: none !important;
+}
+
+
+/* WhatsApp floating button (src/components/WhatsAppButton). Transform/opacity only, so the
+   animations run on the compositor instead of repainting every frame. */
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes wa-bounce-in {
+  0% { opacity: 0; transform: scale(0); }
+  50% { transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-whatsapp *, .floating-whatsapp *::after { animation: none !important; }
+}

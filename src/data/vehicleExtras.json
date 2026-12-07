@@ -1,0 +1,299 @@
+{
+  "toyota-aqua-hatchback": {
+    "withDriver": true,
+    "passengers": "1–3",
+    "luggage": "2 medium bags",
+    "kmPerDay": 100,
+    "extraKmRate": 0.45,
+    "multiDayRate": 50,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "Suzuki Swift",
+      "Honda Fit",
+      "Toyota Yaris"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/toyota-aqua-hatchback/toyota-aqua.jpg": {
+        "author": "TTTNIS",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2nd_generation_Toyota_Aqua_Z.jpg"
+      }
+    }
+  },
+  "toyota-prius-sedan": {
+    "withDriver": true,
+    "passengers": "1–4",
+    "luggage": "3 medium bags",
+    "kmPerDay": 100,
+    "extraKmRate": 0.5,
+    "multiDayRate": 55,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "Toyota Axio",
+      "Toyota Premio",
+      "Honda Grace"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/toyota-prius-sedan/toyota-prius.jpg": {
+        "author": "Kārlis Dambrāns from Latvia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_2016_(1).jpg"
+      }
+    }
+  },
+  "honda-vezel-suv": {
+    "withDriver": true,
+    "passengers": "1–4",
+    "luggage": "3 medium bags",
+    "kmPerDay": 100,
+    "extraKmRate": 0.55,
+    "multiDayRate": 60,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "Toyota Raize",
+      "Toyota C-HR",
+      "Toyota RAV4"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/honda-vezel-suv/honda-vezel.jpg": {
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Honda_HR-V_Hybrid_DSC_7131.jpg"
+      }
+    }
+  },
+  "toyota-land-cruiser-prado": {
+    "withDriver": true,
+    "passengers": "1–4",
+    "luggage": "4 large bags",
+    "kmPerDay": 100,
+    "extraKmRate": 0.8,
+    "multiDayRate": 100,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "Mitsubishi Montero",
+      "Toyota Fortuner"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/toyota-land-cruiser-prado/toyota-land-cruiser-prado.jpg": {
+        "author": "Ethan Llamas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Land_Cruiser_Prado_150_4.0_VX_V6_in_Gray_Metallic,_06-12-2024.jpg"
+      },
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/toyota-land-cruiser-prado/toyota-land-cruiser-prado-interior.jpg": {
+        "author": "TTTNIS",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_Prado_150_interior.jpg"
+      }
+    }
+  },
+  "toyota-hiace-kdh-van": {
+    "withDriver": true,
+    "passengers": "5–7",
+    "luggage": "6 medium bags",
+    "kmPerDay": 100,
+    "extraKmRate": 0.6,
+    "multiDayRate": 65,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "Nissan Caravan",
+      "Toyota HiAce Super GL"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/toyota-hiace-kdh-van/toyota-hiace-kdh.jpg": {
+        "author": "Tokumeigakarinoaoshima",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_REGIUS_ACE_SUPER_GL_(H200)_front.JPG"
+      }
+    }
+  },
+  "toyota-hiace-high-roof-van": {
+    "withDriver": true,
+    "passengers": "8–10",
+    "luggage": "8–10 medium bags",
+    "kmPerDay": 100,
+    "extraKmRate": 0.7,
+    "multiDayRate": 80,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "Nissan Urvan",
+      "Toyota HiAce Commuter"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/toyota-hiace-high-roof-van/toyota-hiace-high-roof.jpg": {
+        "author": "Fendizet",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:13_Seated_Toyota_Hiace_High-Roof_Mini_Bus.jpg"
+      }
+    }
+  },
+  "toyota-coaster-mini-coach": {
+    "withDriver": true,
+    "passengers": "12–21",
+    "luggage": "Large luggage area",
+    "kmPerDay": 100,
+    "extraKmRate": 1,
+    "multiDayRate": 115,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "Mitsubishi Rosa",
+      "Isuzu Journey"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/toyota-coaster-mini-coach/toyota-coaster.jpg": {
+        "author": "Novoklimov",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_in_Egypt_02.jpg"
+      }
+    }
+  },
+  "mercedes-benz-e-class": {
+    "withDriver": true,
+    "passengers": "1–3",
+    "luggage": "3 medium bags",
+    "kmPerDay": 100,
+    "extraKmRate": 1,
+    "multiDayRate": 130,
+    "multiDayMinDays": 5,
+    "similarModels": [
+      "BMW 5 Series",
+      "Audi A6"
+    ],
+    "inclusions": [
+      "English-speaking, licensed chauffeur",
+      "Fuel for up to 100 km per day",
+      "Highway tolls and parking fees",
+      "Driver's accommodation and allowance on multi-day trips",
+      "Comprehensive insurance",
+      "Bottled water",
+      "Pickup and drop-off at the airport or any hotel in Sri Lanka"
+    ],
+    "exclusions": [
+      "Kilometres over the daily allowance (charged per km)",
+      "Entrance tickets and safari jeeps",
+      "Your own accommodation and meals",
+      "Tips for the driver (optional)"
+    ],
+    "imageCredits": {
+      "https://kdjhwjkndwxfrrmooxtm.supabase.co/storage/v1/object/public/vehicle-images/Cars/mercedes-benz-e-class/mercedes-benz-e-class.jpg": {
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_E-CLASS_(W213)_China.jpg"
+      }
+    }
+  }
+}
